@@ -13,7 +13,6 @@ const Statistics = (props) => {
   const good = props.good
   const bad = props.bad
   const neutral = props.neutral
-  const ans = <h2>statistics</h2>
   
   if (good + bad + neutral > 0) {
     return (
