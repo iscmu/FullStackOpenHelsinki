@@ -48,6 +48,7 @@ const PersonForm = ({newName, newNumber, setPersons, setNewName, setNewNumber, p
     personService
       .create(item)
       .then(response => {
+        console.log("HERE")
         setPersons(persons.concat(response.data))
         setNewName('')
         setNewNumber('')
@@ -56,6 +57,11 @@ const PersonForm = ({newName, newNumber, setPersons, setNewName, setNewNumber, p
           setNotificationMessage(null)
         }, 5000)
       })
+      .catch(
+        error => {
+          setNotificationMessage(error.response.data.error)
+        }
+      )
   }
 
   const handleNameChange = (event) => {

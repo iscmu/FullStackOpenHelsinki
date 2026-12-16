@@ -3,7 +3,7 @@ const Notification = ({ message }) => {
   if (message === null) {
     return null
   }
-  if (message.includes("server")) {
+  if (!message.includes("Added") && !message.includes("Updated")) {
     return (
         <div className="error">
             {message}
